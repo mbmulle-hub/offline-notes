@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offline Notes</title>
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 600px; margin: 2rem auto; padding: 0 1rem; background: #121212; color: #fff; }
+    textarea { width: 100%; height: 60vh; padding: 1rem; font-size: 1rem; border-radius: 8px; border: 1px solid #333; background: #1e1e1e; color: #fff; box-sizing: border-box; }
+    #status { font-size: 0.85rem; color: #888; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <h1>Offline Notes</h1>
+  <textarea id="note" placeholder="Type anything... saved automatically offline."></textarea>
+  <div id="status">Ready</div>
+
+  <script>
+    const note = document.getElementById('note');
+    const status = document.getElementById('status');
+
+    // Load saved note from device storage
+    note.value = localStorage.getItem('my_offline_note') || '';
+
+    // Save automatically on every keystroke
+    note.addEventListener('input', () => {
+      localStorage.setItem('my_offline_note', note.value);
+      status.textContent = 'Saved locally';
+    });
+
+    // Register the Service Worker for offline access
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('./sw.js');
+    }
+  </script>
+</body>
+</html>
